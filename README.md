@@ -72,9 +72,17 @@
 
 各数据源的状态机见 [docs/DESIGN.md](docs/DESIGN.md)。
 
-## 安装与运行
+## 下载
 
-目前需要从源码构建。
+到 [Releases](https://github.com/Catabaka/agent-island/releases/latest) 下载：
+
+- `AgentIsland_<版本>_x64-setup.exe`：**推荐**，安装版；
+- `AgentIsland_<版本>_x64_portable.exe`：免安装，双击即用；
+- `AgentIsland_<版本>_x64_en-US.msi`：MSI 安装包。
+
+需要 64 位 Windows 10/11 和 WebView2（Windows 11 自带）。程序还没有代码签名，第一次运行时如果 SmartScreen 拦截，点「更多信息 → 仍要运行」。
+
+## 从源码构建
 
 **环境要求：**
 

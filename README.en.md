@@ -24,6 +24,10 @@ A Dynamic-Island style capsule for **Windows** that sits at the top of your scre
 
 Built with Tauri v2 (Rust), React, TypeScript, Tailwind CSS and Framer Motion. The release binary is about 5 MB.
 
+## Download
+
+Grab the latest build from [Releases](https://github.com/Catabaka/agent-island/releases/latest): the `x64-setup.exe` installer (recommended), a `portable.exe` that runs without installing, or an `.msi`. Requires 64-bit Windows 10/11 with WebView2 (built into Windows 11). The binaries are not code-signed yet, so SmartScreen may ask you to confirm on first launch (**More info → Run anyway**).
+
 ## Data sources (read-only)
 
 | Agent | Source |
