@@ -16,7 +16,7 @@ const zhCN: Messages = {
   headingRunning: (n) => `${n} 个 Agent 运行中`,
 
   demo: "演示",
-  demoTitle: "用 4 个模拟 Agent 预览效果",
+  demoTitle: "用 6 个模拟 Agent 预览效果",
   autoHide: "自动隐藏",
   autoHideTitle: "没有任务运行时自动收起",
   pin: "固定展开",
@@ -47,8 +47,8 @@ const zhCN: Messages = {
   mascotStates: { typing: "敲代码", thinking: "思考中", waiting: "等你确认", done: "完成", error: "已停止" },
   preview: "预览",
 
-  emptyBody: "Claude Code、Codex、T3 Code 和 Antigravity 运行时会自动出现在这里。",
-  emptyCta: "试试 4-Agent 演示",
+  emptyBody: "Claude Code、Codex、T3 Code、Antigravity、DeepSeek Harness 和 ZCode 运行时会自动出现在这里。",
+  emptyCta: "试试 6-Agent 演示",
 
   footerDemo: "演示数据",
   footerHookOn: (port) => `Hook :${port}`,
@@ -71,6 +71,8 @@ const zhCN: Messages = {
     "Waiting for approval": "等待批准",
     "Waiting for input": "等待输入",
     "Waiting for you": "等待你的操作",
+    Retrying: "重试中",
+    Cancelled: "已取消",
     // T3 item / run labels (before " · ")
     Command: "命令",
     Edit: "编辑",
@@ -95,6 +97,8 @@ const zhCN: Messages = {
     codex: "把解析器迁移到 nom 8",
     t3: "撰写 v0.4 发布说明",
     antigravity: "生成新手引导页面",
+    deepseek: "渲染动效视频",
+    zcode: "压测哈夫曼编解码",
   },
 };
 

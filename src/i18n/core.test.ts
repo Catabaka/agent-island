@@ -43,6 +43,7 @@ test("every action token the backend emits has a Chinese translation", () => {
   // Keep in sync with the Rust collectors (sources/*.rs, webhook.rs, aggregator.rs).
   const tokens = [
     "Thinking", "Writing", "Done", "Finished", "Interrupted", "Error", "Running",
+    "Retrying", "Cancelled",
     "Waiting for approval", "Waiting for input", "Waiting for you",
     "Command", "Edit", "Tool", "Subagent",
     "queued", "preparing", "starting", "failed", "cancelled", "interrupted",

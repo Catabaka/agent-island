@@ -352,7 +352,7 @@ fn random_event(r: &mut Rng, ids: &[String]) -> Value {
         o.insert(r.pick(&["sessionId", "session_id", "id"]).to_string(), id);
     }
     if r.bool() {
-        o.insert("agent".into(), json!(r.pick(&["claude", "codex", "t3", "gemini", "Claude-Code", "cursor"])));
+        o.insert("agent".into(), json!(r.pick(&["claude", "codex", "t3", "gemini", "deepseek", "dsh", "zcode", "zocode", "Claude-Code", "cursor"])));
         o.insert("event".into(), json!(r.pick(EVENTS)));
     } else {
         o.insert("hook_event_name".into(), json!(r.pick(HOOKS)));
@@ -426,7 +426,14 @@ fn webhook_eviction_keeps_newest() {
 // ----------------------------------------------------------- aggregator ---
 
 fn random_session(r: &mut Rng, now: i64, ids: &[&str]) -> AgentSession {
-    let kind = *r.pick(&[AgentKind::Claude, AgentKind::Codex, AgentKind::T3, AgentKind::Antigravity]);
+    let kind = *r.pick(&[
+        AgentKind::Claude,
+        AgentKind::Codex,
+        AgentKind::T3,
+        AgentKind::Antigravity,
+        AgentKind::DeepSeek,
+        AgentKind::ZCode,
+    ]);
     let mut s = AgentSession::new(kind, ids[r.below(ids.len())], "test");
     s.status = *r.pick(&[AgentStatus::Running, AgentStatus::Waiting, AgentStatus::Done, AgentStatus::Error]);
     s.started_at = now - r.range(0, 3_600_000);

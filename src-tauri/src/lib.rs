@@ -37,7 +37,7 @@ pub struct AppState {
     pub webhook_status: Mutex<String>,
 }
 
-/// Builds the four read-only collectors rooted at the user's home directory.
+/// Builds the read-only collectors rooted at the user's home directory.
 pub fn default_sources() -> Vec<Box<dyn Source>> {
     let home = home_dir();
     vec![
@@ -45,6 +45,8 @@ pub fn default_sources() -> Vec<Box<dyn Source>> {
         Box::new(sources::codex::CodexSource::new(home.join(".codex"))),
         Box::new(sources::t3::T3Source::new(home.join(".t3"))),
         Box::new(sources::antigravity::AntigravitySource::new(&home.join(".gemini"))),
+        Box::new(sources::deepseek::DeepSeekSource::new(&home.join(".dsh"))),
+        Box::new(sources::zcode::ZCodeSource::new(&home.join(".zcode"))),
     ]
 }
 

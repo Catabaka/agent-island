@@ -1,4 +1,4 @@
-// Four simulated agents for Demo mode. Pure function of time, so it
+// Six simulated agents for Demo mode. Pure function of time, so it
 // animates naturally: actions rotate, Antigravity finishes and restarts,
 // T3 periodically waits for approval.
 
@@ -25,6 +25,8 @@ const scripts: Record<string, string[]> = {
   ],
   t3: ["Command · pnpm lint --fix", "Edit · README.md", "Thinking", "Command · git diff --stat"],
   antigravity: ["running · step 4", "running · step 9", "running · step 15", "running · step 22"],
+  deepseek: ["pwsh · ffmpeg -i scene.mp4", "read · SKILL.md", "Thinking", "subagent · Write HUD module"],
+  zcode: ["Bash · ./huffman.exe bench", "Edit · huffman.c", "Writing", "Thinking"],
 };
 
 function pick(list: string[], now: number, periodMs: number, offset = 0) {
@@ -105,11 +107,35 @@ export function demoSnapshot(t: Messages, now = Date.now()): Snapshot {
     }),
   );
 
+  agents.push(
+    base({
+      id: "deepseek:demo",
+      kind: "deepseek",
+      title: t.demoTitles.deepseek,
+      action: pick(scripts.deepseek, now, 3500, 600),
+      startedAt: T0 - 64_000,
+      cwd: "D:/deepseek",
+      model: "deepseek-flash",
+    }),
+  );
+
+  agents.push(
+    base({
+      id: "zcode:demo",
+      kind: "zcode",
+      title: t.demoTitles.zcode,
+      action: pick(scripts.zcode, now, 3800, 1200),
+      startedAt: T0 - 48_000,
+      cwd: "D:/work/zcode",
+      model: "GLM-5.3",
+    }),
+  );
+
   return {
     agents,
     demo: true,
     generatedAt: now,
-    sources: (["claude", "codex", "t3", "antigravity"] as const).map((kind) => ({
+    sources: (["claude", "codex", "t3", "antigravity", "deepseek", "zcode"] as const).map((kind) => ({
       kind,
       ok: true,
       detail: "demo",

@@ -1,6 +1,6 @@
 // Mirrors src-tauri/src/model.rs and settings.rs.
 
-export type AgentKind = "claude" | "codex" | "t3" | "antigravity";
+export type AgentKind = "claude" | "codex" | "t3" | "antigravity" | "deepseek" | "zcode";
 export type AgentStatus = "running" | "waiting" | "done" | "error";
 
 export interface AgentSession {

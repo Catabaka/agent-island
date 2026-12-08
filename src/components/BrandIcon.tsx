@@ -1,4 +1,5 @@
 import antigravityIcon from "../assets/antigravity.png";
+import deepseekIcon from "../assets/deepseek.png";
 import t3Icon from "../assets/t3code.png";
 import type { AgentKind } from "../types";
 
@@ -7,6 +8,8 @@ export const BRAND: Record<AgentKind, { name: string; color: string; bg: string 
   codex: { name: "Codex", color: "#E8E8EA", bg: "#1C1C20" },
   t3: { name: "T3 Code", color: "#A38BFF", bg: "#18181D" },
   antigravity: { name: "Antigravity", color: "#5B9BFF", bg: "#141822" },
+  deepseek: { name: "DeepSeek Harness", color: "#4D6BFE", bg: "#121829" },
+  zcode: { name: "ZCode", color: "#2DD4BF", bg: "#10211E" },
 };
 
 const CLAUDE_PATH =
@@ -84,6 +87,33 @@ export function BrandIcon({
           draggable={false}
           className="h-full w-full object-cover"
         />
+      )}
+
+      {kind === "deepseek" && (
+        <img
+          src={deepseekIcon}
+          alt=""
+          draggable={false}
+          className="h-full w-full object-cover"
+        />
+      )}
+
+      {kind === "zcode" && (
+        <svg
+          width="62%"
+          height="62%"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden
+        >
+          <path
+            d="M5 6.5h14L6 17.5h13"
+            stroke="#2DD4BF"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       )}
     </div>
   );

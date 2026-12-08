@@ -1,6 +1,6 @@
 [package]
 name = "agent-island"
-version = "0.1.0"
+version = "0.2.0"
 description = "Dynamic-Island style monitor for parallel AI coding agents on Windows"
 authors = ["Agent Island contributors"]
 license = "MIT"
@@ -21,6 +21,7 @@ serde_json = "1"
 rusqlite = { version = "0.32", features = ["bundled"] }
 tiny_http = "0.12"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+ruzstd = "0.7"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [

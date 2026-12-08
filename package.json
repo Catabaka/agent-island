@@ -1,7 +1,7 @@
 {
   "name": "agent-island",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A Dynamic-Island style floating capsule for Windows that monitors multiple AI coding agents in parallel.",
   "license": "MIT",
   "type": "module",

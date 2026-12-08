@@ -5,9 +5,11 @@
 pub mod antigravity;
 pub mod claude;
 pub mod codex;
+pub mod deepseek;
 pub mod files;
 pub mod sqlite;
 pub mod t3;
+pub mod zcode;
 
 use crate::model::{AgentKind, AgentSession};
 
@@ -35,7 +37,7 @@ pub fn describe_tool(name: &str, input: &serde_json::Value) -> String {
         p.rsplit(['/', '\\']).next().unwrap_or(p).to_string()
     };
     let detail = match name {
-        "Bash" | "PowerShell" | "shell" | "exec_command" | "local_shell" => {
+        "Bash" | "PowerShell" | "shell" | "exec_command" | "local_shell" | "pwsh" | "bash" => {
             let d = s("description");
             if !d.is_empty() {
                 d.to_string()
@@ -45,11 +47,25 @@ pub fn describe_tool(name: &str, input: &serde_json::Value) -> String {
                 s("cmd").to_string()
             }
         }
-        "Read" | "Edit" | "Write" | "MultiEdit" | "NotebookEdit" => file("file_path"),
-        "Grep" | "Glob" => s("pattern").to_string(),
-        "WebFetch" => s("url").to_string(),
-        "WebSearch" => s("query").to_string(),
-        "Task" | "Agent" => s("description").to_string(),
+        "Read" | "Edit" | "Write" | "MultiEdit" | "NotebookEdit" | "read" | "edit" | "write"
+        | "read_image" => file("file_path"),
+        "Grep" | "Glob" | "grep" | "glob" => s("pattern").to_string(),
+        "WebFetch" | "web_fetch" => s("url").to_string(),
+        "WebSearch" | "web_search" => {
+            let q = s("query");
+            if !q.is_empty() {
+                q.to_string()
+            } else {
+                input
+                    .get("queries")
+                    .and_then(|v| v.as_array())
+                    .and_then(|a| a.first())
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string()
+            }
+        }
+        "Task" | "Agent" | "subagent" => s("description").to_string(),
         "apply_patch" => "patch".to_string(),
         _ => String::new(),
     };
