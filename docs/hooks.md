@@ -57,7 +57,7 @@ curl -X POST http://127.0.0.1:47890/api/event -H "content-type: application/json
 
 | Field | Meaning |
 |---|---|
-| `agent` | `claude` · `codex` · `t3` · `antigravity` (matched loosely, e.g. `claude-code`) |
+| `agent` | `claude` · `codex` · `t3` · `antigravity` · `deepseek` · `zcode` (matched loosely, e.g. `claude-code`, `dsh`, `zocode`) |
 | `sessionId` | stable id per task |
 | `event` | `start` · `progress`/`tool` · `waiting` · `done` · `error` · `end` |
 | `title`, `action`, `cwd`, `model` | optional display fields |

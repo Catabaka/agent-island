@@ -446,9 +446,9 @@ function ExpandedView({
       </div>
       )}
 
-      <div className="flex items-center gap-3 px-1 pt-2.5 text-[10px] text-white/35">
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 px-1 pt-2.5 text-[10px] text-white/35">
         {(view?.sources ?? []).map((s) => (
-          <span key={s.kind} className="flex items-center gap-1" title={translateSourceDetail(s.detail, t)}>
+          <span key={s.kind} className="flex items-center gap-1 whitespace-nowrap" title={translateSourceDetail(s.detail, t)}>
             <span className="h-[5px] w-[5px] rounded-full" style={{ background: s.ok ? STATUS_COLOR.done : "rgba(255,255,255,0.25)" }} />
             {BRAND[s.kind].name}
           </span>

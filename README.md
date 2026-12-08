@@ -4,7 +4,7 @@
 
 一个 **Windows** 上的「灵动岛」式悬浮胶囊。它常驻屏幕顶部正中，实时、并行地显示本机所有 AI 编程 Agent 在干什么：
 
-**Claude Code · Codex · T3 Code · Antigravity**
+**Claude Code · Codex · T3 Code · Antigravity · DeepSeek Harness · ZCode**
 
 不用装插件，也不改任何配置。它只读取各 Agent 自己写下的日志和数据库，打开就能用。
 
@@ -34,7 +34,7 @@
 
 **空闲时显示：**
 
-- **呼吸点**：四个品牌色小圆点轮流呼吸（默认）。
+- **呼吸点**：六个品牌色小圆点轮流呼吸（默认）。
 - **Clawd 像素小人**：在胶囊里到处走，走累了停下来做个空闲动作，比如打瞌睡、喝咖啡、喝茶、打哈欠、戴耳机听歌、吹泡泡。动作集合可以自己勾选，也可以关掉走动让它原地表演，还能配一句短状态字。
 - **颜文字**：内置 10 组，可以固定一个，也可以每 8 秒轮换；胶囊宽度随内容自适应。
 - **自定义文字**：一句最多 40 个字的短文案。
@@ -50,7 +50,7 @@
 
 ### 其他
 
-- **系统托盘**：显示/隐藏、4 Agent 演示模式、空闲自动隐藏、切换语言、移回顶部居中、退出。
+- **系统托盘**：显示/隐藏、6 Agent 演示模式、空闲自动隐藏、切换语言、移回顶部居中、退出。
 - **多语言**：简体中文和英文，默认跟随系统语言。可以用展开态右上角的「中 / EN」按钮切换，也可以在托盘菜单里切换。
 - **可选的本地 Webhook**（`127.0.0.1:47890`）：接收 Claude Code 的 Hook 事件，状态几乎即时更新，还能可靠识别「等待你授权」。配置方法见 [docs/hooks.md](docs/hooks.md)。
 
@@ -62,6 +62,8 @@
 | Codex | `~/.codex/sessions/**/rollout-*.jsonl` 中最近更新的文件尾部，会话名取自 `session_index.jsonl` |
 | T3 Code | `~/.t3/userdata/statev2.sqlite` |
 | Antigravity | `~/.gemini/antigravity{,-cli}/conversation_summaries.db` |
+| DeepSeek Harness | `~/.dsh/sessions/*/*/session.v4.jsonl.zstd` 与 `storages/session_projcache/sessions/*.json` |
+| ZCode | `~/.zcode/cli/db/db.sqlite` 与 `~/.zcode/v2/tasks-index.sqlite` |
 
 只读是硬性保证，不只是约定：
 
@@ -106,14 +108,14 @@ npm run tauri dev           # 带热更新运行
 npm run dev                 # 只开浏览器预览（演示数据）
 npm run build               # 类型检查 + 构建前端
 npm test                    # 前端测试（29 个，含属性测试）
-cd src-tauri && cargo test  # Rust 测试（60 个，含属性测试）
+cd src-tauri && cargo test  # Rust 测试（65 个，含属性测试）
 cargo run --example probe   # 打印本机各数据源当前看到的内容（可加 -- --all / --files）
 cargo run --release --example bench   # 测一次轮询的耗时
 ```
 
 浏览器预览支持这些 URL 参数，方便截图：
 
-- `?n=0..4`：演示 Agent 的数量；
+- `?n=0..6`：演示 Agent 的数量；
 - `?pin=1`：直接以展开态打开；
 - `?autohide=1`：打开自动隐藏；
 - `?lang=en|zh-CN`：指定界面语言。
@@ -144,7 +146,7 @@ src/                       React 界面
   i18n/                    中英文词典
   assets/clawd/            Clawd 像素动画（CC BY 4.0）
 src-tauri/src/
-  sources/                 四个只读数据源 + SQLite / 文件工具
+  sources/                 六个只读数据源 + SQLite / 文件工具
   aggregator.rs            合并、去重、完成后保留、排序
   webhook.rs               本地 HTTP 推送接口
   window.rs                Win32 窗口样式、鼠标穿透命中测试

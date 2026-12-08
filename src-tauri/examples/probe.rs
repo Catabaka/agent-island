@@ -7,7 +7,7 @@
 
 use agent_island_lib::settings::Settings;
 use agent_island_lib::sources::files::{home_dir, recent_files};
-use agent_island_lib::sources::{claude::ClaudeSource, codex::CodexSource};
+use agent_island_lib::sources::{claude::ClaudeSource, codex::CodexSource, deepseek::DeepSeekSource};
 use agent_island_lib::{aggregator::Aggregator, default_sources, webhook::WebhookStore};
 
 fn main() {
@@ -21,6 +21,9 @@ fn main() {
         }
         if let Some(f) = recent_files(&home.join(".codex").join("sessions"), 3, "jsonl", 0, 1).first() {
             println!("codex newest: {}\n  {:?}\n", f.path.display(), CodexSource::parse_file(f, None));
+        }
+        if let Some(f) = recent_files(&home.join(".dsh").join("sessions"), 2, "zstd", 0, 1).first() {
+            println!("deepseek newest: {}\n  {:?}\n", f.path.display(), DeepSeekSource::parse_zstd_file(f, None));
         }
     }
 

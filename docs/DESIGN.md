@@ -15,6 +15,8 @@
 │  sources/codex.rs    ~/.codex/sessions/**/rollout-*.jsonl  (tail, cached) │
 │  sources/t3.rs       ~/.t3/userdata/statev2.sqlite         (read-only)    │
 │  sources/antigravity ~/.gemini/antigravity{,-cli}/conversation_summaries  │
+│  sources/deepseek.rs ~/.dsh/sessions/*/*/session.v4.jsonl.zstd + projcache│
+│  sources/zcode.rs    ~/.zcode/{cli/db/db,v2/tasks-index}.sqlite (read-only)│
 │  webhook.rs          127.0.0.1:47890  POST /api/event      (optional push)│
 │          │                                                                │
 │          ▼  every 1.5 s (poller thread)                                   │
@@ -174,6 +176,16 @@ WHERE (status != 'CASCADE_RUN_STATUS_IDLE' OR not_fully_idle != 0) AND killed = 
   - Legacy rows with an empty status and `not_fully_idle = 0` are ignored. There were 48 such rows on the development machine, and none were live.
   - Rows untouched for more than 6 h are ignored, as leftovers from a crash.
 - The action is the run status plus the step count; `startedAt` is `last_user_input_time`.
+
+### DeepSeek Harness: `~/.dsh/sessions/*/*/session.v4.jsonl.zstd` + `storages/session_projcache/sessions/<id>.json`
+
+- Concatenated Zstandard frames are decoded incrementally via `ruzstd` (caching the byte offset and state by `(mtime, size)`).
+- `turn/start` → running ("Thinking"); `llm/retry` → "Retrying"; `tool/call` → tool summary (with `ask_user_question` mapped to `waiting`); `approval/asked` → `waiting` ("Waiting for approval"); `turn/end` → `done` (`completed` / `max-tokens`) or `error` (`interrupted` / `aborted` / `error`).
+- `session_projcache/sessions/<id>.json` supplies cached titles, models, active user questions, and un-flushed active sessions.
+
+### ZCode: `~/.zcode/cli/db/db.sqlite` + `~/.zcode/v2/tasks-index.sqlite`
+
+- Queries active or recently updated `session` / `message` / `part` rows in `cli/db/db.sqlite` (latest running tool, `Waiting for input` on question tools, `Error` / `Interrupted` on `data.error`, `Done` on `time.completed`), and merges desktop `tasks` rows from `v2/tasks-index.sqlite` (preferring the richer CLI action while active).
 
 ### Webhook: `POST http://127.0.0.1:47890/api/event`
 

@@ -16,7 +16,7 @@ const en = {
   headingRunning: (n: number) => (n === 1 ? "1 agent running" : `${n} agents running`),
 
   demo: "Demo",
-  demoTitle: "Preview with four simulated agents",
+  demoTitle: "Preview with six simulated agents",
   autoHide: "Auto-hide",
   autoHideTitle: "Slide away when nothing is running",
   pin: "Pin open",
@@ -47,8 +47,8 @@ const en = {
   mascotStates: { typing: "Coding", thinking: "Thinking", waiting: "Needs you", done: "Done", error: "Stopped" },
   preview: "Preview",
 
-  emptyBody: "Claude Code, Codex, T3 Code and Antigravity show up here automatically.",
-  emptyCta: "Try the 4-agent demo",
+  emptyBody: "Claude Code, Codex, T3 Code, Antigravity, DeepSeek Harness and ZCode show up here automatically.",
+  emptyCta: "Try the 6-agent demo",
 
   footerDemo: "demo data",
   footerHookOn: (port: number | string) => `hook :${port}`,
@@ -73,6 +73,8 @@ const en = {
     codex: "Port parser to nom 8",
     t3: "Release notes v0.4",
     antigravity: "Generate onboarding screens",
+    deepseek: "Render motion video",
+    zcode: "Benchmark Huffman codec",
   },
 };
 

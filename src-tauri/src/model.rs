@@ -9,6 +9,8 @@ pub enum AgentKind {
     Codex,
     T3,
     Antigravity,
+    DeepSeek,
+    ZCode,
 }
 
 impl AgentKind {
@@ -18,10 +20,12 @@ impl AgentKind {
             AgentKind::Codex => "codex",
             AgentKind::T3 => "t3",
             AgentKind::Antigravity => "antigravity",
+            AgentKind::DeepSeek => "deepseek",
+            AgentKind::ZCode => "zcode",
         }
     }
 
-    /// Lenient parse used by the webhook (`"claude-code"`, `"Claude"`, `"t3code"` ...).
+    /// Lenient parse used by the webhook (`"claude-code"`, `"Claude"`, `"t3code"`, ...).
     pub fn parse_loose(s: &str) -> Option<Self> {
         let s = s.to_ascii_lowercase();
         if s.contains("claude") {
@@ -32,6 +36,10 @@ impl AgentKind {
             Some(AgentKind::T3)
         } else if s.contains("antigravity") || s.contains("gemini") {
             Some(AgentKind::Antigravity)
+        } else if s.contains("deepseek") || s == "dsh" || s.contains("dsh-") {
+            Some(AgentKind::DeepSeek)
+        } else if s.contains("zcode") || s.contains("zocode") {
+            Some(AgentKind::ZCode)
         } else {
             None
         }
@@ -154,6 +162,10 @@ mod tests {
         assert_eq!(AgentKind::parse_loose("Claude-Code"), Some(AgentKind::Claude));
         assert_eq!(AgentKind::parse_loose("t3code"), Some(AgentKind::T3));
         assert_eq!(AgentKind::parse_loose("gemini"), Some(AgentKind::Antigravity));
+        assert_eq!(AgentKind::parse_loose("deepseek-harness"), Some(AgentKind::DeepSeek));
+        assert_eq!(AgentKind::parse_loose("dsh"), Some(AgentKind::DeepSeek));
+        assert_eq!(AgentKind::parse_loose("zocode"), Some(AgentKind::ZCode));
+        assert_eq!(AgentKind::parse_loose("ZCode"), Some(AgentKind::ZCode));
         assert_eq!(AgentKind::parse_loose("cursor"), None);
     }
 }

@@ -63,7 +63,7 @@ export function IdleContent({ settings, now }: { settings: Settings | null; now:
 }
 
 function Dots() {
-  const kinds = ["claude", "codex", "t3", "antigravity"] as const;
+  const kinds = ["claude", "codex", "t3", "antigravity", "deepseek", "zcode"] as const;
   const t = useTicker(8);
   return (
     <div className="flex items-center justify-center gap-[7px]">

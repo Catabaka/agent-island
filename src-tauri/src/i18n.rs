@@ -110,7 +110,7 @@ pub fn tr(lang: Lang, key: Key) -> &'static str {
     match (lang, key) {
         (Lang::En, HideIsland) => "Hide island",
         (Lang::En, ShowIsland) => "Show island",
-        (Lang::En, Demo) => "Demo mode (4 agents)",
+        (Lang::En, Demo) => "Demo mode (6 agents)",
         (Lang::En, AutoHide) => "Auto-hide when idle",
         (Lang::En, Dedupe) => "Merge T3-launched Claude sessions",
         (Lang::En, Language) => "Language",
@@ -123,7 +123,7 @@ pub fn tr(lang: Lang, key: Key) -> &'static str {
 
         (Lang::ZhCn, HideIsland) => "隐藏灵动岛",
         (Lang::ZhCn, ShowIsland) => "显示灵动岛",
-        (Lang::ZhCn, Demo) => "演示模式（4 个 Agent）",
+        (Lang::ZhCn, Demo) => "演示模式（6 个 Agent）",
         (Lang::ZhCn, AutoHide) => "空闲时自动隐藏",
         (Lang::ZhCn, Dedupe) => "合并 T3 启动的 Claude 会话",
         (Lang::ZhCn, Language) => "语言",

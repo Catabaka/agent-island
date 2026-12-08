@@ -3,7 +3,7 @@
 [简体中文](README.md) · **English**
 
 A Dynamic-Island style capsule for **Windows** that sits at the top of your screen and shows every AI coding agent working on your machine, live and in parallel:
-**Claude Code · Codex · T3 Code · Antigravity**.
+**Claude Code · Codex · T3 Code · Antigravity · DeepSeek Harness · ZCode**.
 
 - **Collapsed:**
   - idle: a tiny capsule;
@@ -18,7 +18,7 @@ A Dynamic-Island style capsule for **Windows** that sits at the top of your scre
   - idle capsule: breathing dots, Clawd, who strolls around inside the capsule and stops for idle moves (dozing, coffee, tea, yawning, headphones, bubbles…; pick the set, turn wandering off, add a caption), a kaomoji (10 built-in, pick one or rotate every 8 s; the capsule hugs its width), your own short line, or auto-hide;
   - working indicator: the waveform, Clawd with your own working set: one move per state (working, thinking, waiting, done, error), each picked from 4–6 options, your own short status text or emoji (e.g. `⚡ 搬砖中`), or a tiny code-drawn SVG mascot.
   The 34 Clawd clips are stored pixel-exact at native resolution (about 112 KB in total, built by `scripts/build-clawd.py`) and rendered at whole screen pixels with `image-rendering: pixelated`; everything else is text or SVG.
-- **Tray menu:** show/hide, 4-agent demo, auto-hide when idle, language, recenter, quit.
+- **Tray menu:** show/hide, 6-agent demo, auto-hide when idle, language, recenter, quit.
 - **Multilingual:** English and Simplified Chinese. It follows the system language by default; switch with the `EN`/`中` button in the expanded island or from the tray (**Language → Follow system / English / 简体中文**).
 - **Optional local webhook** (`127.0.0.1:47890`) for instant Claude Code hook events. See [docs/hooks.md](docs/hooks.md).
 
@@ -36,6 +36,8 @@ Grab the latest build from [Releases](https://github.com/Catabaka/agent-island/r
 | Codex | tail of the newest `~/.codex/sessions/**/rollout-*.jsonl`, names from `session_index.jsonl` |
 | T3 Code | `~/.t3/userdata/statev2.sqlite`: runs ⋈ threads ⋈ `provider_session_runtime`, plus the latest turn item |
 | Antigravity | `~/.gemini/antigravity{,-cli}/conversation_summaries.db` (`status != IDLE OR not_fully_idle != 0`) |
+| DeepSeek Harness | `~/.dsh/sessions/*/*/session.v4.jsonl.zstd` (incremental zstd frames) + `storages/session_projcache/sessions/*.json` |
+| ZCode | `~/.zcode/cli/db/db.sqlite` (`session` / `message` / `part`) + `~/.zcode/v2/tasks-index.sqlite` (`tasks`) |
 
 SQLite databases are opened with `SQLITE_OPEN_READ_ONLY` and `PRAGMA query_only`. When a database has no WAL sidecar files, it is opened with `immutable=1`, so not even `-wal`/`-shm` files get created. See [docs/DESIGN.md](docs/DESIGN.md) for the state machines.
 
@@ -48,7 +50,7 @@ npm install                 # if your npm mirror is stale: npm install --registr
 npm run tauri dev           # run the app with hot reload
 npm run build               # type-check + build the frontend
 npm test                    # 29 frontend tests, incl. property tests (src/lib/properties.test.ts)
-cd src-tauri && cargo test  # 60 Rust tests, incl. property tests (src/properties.rs)
+cd src-tauri && cargo test  # 65 Rust tests, incl. property tests (src/properties.rs)
 cargo run --example probe   # print what the collectors see on this machine (add -- --all / --files)
 cargo run --release --example bench  # time one poll tick
 npm run tauri build         # release build + NSIS/MSI installers
@@ -56,7 +58,7 @@ npm run tauri build         # release build + NSIS/MSI installers
 
 `npm run dev` alone opens a browser preview with demo data. These query parameters help when taking screenshots:
 
-- `?n=0..4` limits the number of demo agents;
+- `?n=0..6` limits the number of demo agents;
 - `?pin=1` opens the island expanded;
 - `?autohide=1` turns on auto-hide;
 - `?lang=en|zh-CN` picks the UI language.
@@ -76,7 +78,7 @@ src/                     React UI
   lib/appearance.ts      presets + pure helpers (+ tests) · hitRect.ts (+ tests)
   lib/ipc.ts, demo.ts
 src-tauri/src/
-  sources/               claude · codex · t3 · antigravity · sqlite (read-only) · files (tail)
+  sources/               claude · codex · t3 · antigravity · deepseek · zcode · sqlite (read-only) · files (tail)
   aggregator.rs          merge, de-dupe, "done" retention, ordering
   webhook.rs             local HTTP push endpoint
   window.rs              Win32 styles (subclassed), top-center, click-through hit-test
